@@ -1,65 +1,143 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { VERDADEIROS_NOMES } from "@/lib/names";
 
 export default function Home() {
+  const [input, setInput] = useState("");
+  const [showPrompt, setShowPrompt] = useState(false);
+  const [error, setError] = useState(false);
+  const [glitchText, setGlitchText] = useState("");
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // 1. Mostrar o prompt após o delay inicial
+  useEffect(() => {
+    const timer = setTimeout(() => setShowPrompt(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // 2. Lógica de Foco: Foca sempre que o prompt aparece ou o erro some
+  useEffect(() => {
+    if (showPrompt && !error) {
+      inputRef.current?.focus();
+    }
+  }, [showPrompt, error]);
+
+  // 3. Clique Global: Se o usuário clicar em qualquer lugar, volta o foco (se não houver erro)
+  useEffect(() => {
+    const handleGlobalClick = () => {
+      if (!error) {
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener("click", handleGlobalClick);
+    return () => window.removeEventListener("click", handleGlobalClick);
+  }, [error]);
+
+  // 4. Efeito Scramble do Erro
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    const target = "ESSE NOME NÃO EXISTE";
+    
+    // Usamos apenas letras e números, que na Wingdings viram símbolos puros
+    const CHAR_POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    if (error) {
+      interval = setInterval(() => {
+        const scrambled = target.split("").map(char => {
+          if (char === " ") return " ";
+          
+          // Sorteia um caractere alfanumérico aleatório
+          // Na fonte Wingdings, cada uma dessas letras é um símbolo diferente
+          return CHAR_POOL[Math.floor(Math.random() * CHAR_POOL.length)];
+        }).join("");
+        
+        setGlitchText(scrambled);
+      }, 50); // Velocidade do "flicker"
+    }
+    return () => clearInterval(interval);
+  }, [error]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || error) return;
+
+    const formattedInput = input.trim().toUpperCase();
+
+    if (VERDADEIROS_NOMES[formattedInput]) {
+      router.push(VERDADEIROS_NOMES[formattedInput].route);
+    } else {
+      setError(true);
+      setInput("");
+      // O erro dura 1.2s
+      setTimeout(() => {
+        setError(false);
+        // O foco voltará automaticamente pelo useEffect no passo 2
+      }, 1200);
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="flex flex-col items-center justify-center min-h-screen w-full select-none overflow-hidden bg-transparent">
+      <AnimatePresence>
+        {showPrompt && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={error ? {
+              x: [0, -3, 3, -2, 0],
+              y: [0, 1, -1, 0],
+              filter: ["contrast(100%)", "contrast(130%)", "contrast(100%)"],
+            } : { opacity: 1 }}
+            transition={error ? { duration: 0.1, repeat: Infinity } : { duration: 2 }}
+            className="w-full flex flex-col items-center gap-10"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <form onSubmit={handleSubmit} className="w-full flex flex-col items-center gap-12">
+              
+              <h1 
+                className={`text-4xl md:text-5xl lg:text-7xl tracking-[0.15em] text-center uppercase font-bold transition-none ${
+                  error 
+                    ? "text-[#700] font-(--font-wingdings)" 
+                    : "text-white/70 text-chromatic"
+                }`}
+              >
+                {error ? glitchText : "O SEU VERDADEIRO NOME"}
+              </h1>
+              
+              <div className="relative w-full max-w-xl flex justify-center">
+                <input
+                  id="true-name"
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  // Removido o onBlur forçado que causava conflito
+                  className={`w-full h-24 bg-black border-2 text-center text-4xl uppercase tracking-[0.2em] text-white focus:outline-none transition-all duration-200 slow-caret ${
+                    error 
+                      ? "border-[#700] bg-red-950/10 cursor-not-allowed" 
+                      : "border-white/10 focus:border-white/30"
+                  }`}
+                  autoComplete="off"
+                  spellCheck="false"
+                  disabled={error} 
+                />
+
+                {!error && (
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    {/* Espaçador invisível para posicionar o cursor customizado */}
+                    <span className="opacity-0 text-4xl tracking-[0.2em] uppercase">{input}</span>
+                    <div className="w-[3px] h-[40px] bg-white cursor-blink ml-1 opacity-60" />
+                  </div>
+                )}
+              </div>
+
+              <button type="submit" className="hidden">Entrar</button>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
