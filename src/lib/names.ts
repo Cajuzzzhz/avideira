@@ -1,14 +1,7 @@
-export type NameAction = {
-  route: string;
-  type: 'PURIFICADOR' | 'OVELHA' | 'PECADOR';
-};
-
-// Aqui você adiciona os nomes conforme a lore avança
-export const VERDADEIROS_NOMES: Record<string, NameAction> = {
-  "ELIAS": { route: "/jardim/elias", type: "PURIFICADOR" },
-  "RODOLFO": { route: "/arquivo/rodolfo", type: "PECADOR" },
-  "HELENA": { route: "/arquivo/helena", type: "PECADOR" },
-  "LUCAS": { route: "/arquivo/lucas", type: "PECADOR" },
-  // Exemplo de um futuro jogador que se converteu
-  "ESTELLA": { route: "/comunidade/estella", type: "OVELHA" },
+export const VERDADEIROS_NOMES: Record<string, { route: string; type: string }> = {
+  "ZELOTE": { route: "/jardim/zelote", type: "PURIFICADOR" },
+  // Nomes dos jogadores
+  "ESTELLA": { route: "/revelacao/estella", type: "JOGADOR" },
+  "RICARDO": { route: "/revelacao/ricardo", type: "JOGADOR" },
+  "CRISTIAN": { route: "/revelacao/cristian", type: "JOGADOR" },
 };

@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Wingdings';
+  src: url('/fonts/wingding.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 @theme {
   --color-background: #080808;
   --color-box: #000000;
@@ -7,6 +14,11 @@
   --color-rose-metal: #e0115f;
   --color-glitch-cyan: #00ffff;
 }
+
+@utility font-wingdings {
+  font-family: 'Wingdings', sans-serif !important;
+}
+
 
 /* Forçamos o fundo preto mesmo que o Tailwind falhe */
 html, body {
@@ -16,6 +28,15 @@ html, body {
   padding: 0;
   overflow: hidden;
   height: 100%;
+}
+
+/* --- ESCONDER BARRA DE ROLAGEM --- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE e Edge */
+  scrollbar-width: none;  /* Firefox */
 }
 
 /* --- VÍDEO DE NOISE REAL --- */

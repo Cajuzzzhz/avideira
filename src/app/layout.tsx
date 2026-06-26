@@ -1,9 +1,9 @@
 import './globals.css'
 import localFont from 'next/font/local'
 
-const wingdings = localFont({
+const wingding = localFont({
   src: '../../public/fonts/wingding.ttf',
-  variable: '--font-wingdings',
+  variable: '--font-wingding',
 })
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-br">
-      <body className={'${wingdings.variable} bg-[#080808]'}>
+      <body className={'${wingding.variable} bg-[#080808]'}>
         {/* Camadas de Efeito */}
         <video 
           autoPlay 
