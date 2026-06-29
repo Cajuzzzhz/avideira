@@ -8,8 +8,8 @@ const pixelFont = VT323({ subsets: ["latin"], weight: "400" });
 
 const VERSICULOS: Record<string, string> = {
   estella: "IN INIQUITATIBUS PATRUM SUORUM TABESCENT.",
-  ricardo: "[VERSÍCULO DO RICARDO PENDENTE]",
-  cristian: "[VERSÍCULO DO CRISTIAN PENDENTE]"
+  ricardo: "DOMINUS DEDIT, DOMINUS ABSTULIT.",
+  cristian: "MIHI VINDICTA: EGO RETRIBUAM, DICIT DOMINUS."
 };
 
 export default function CutsceneJogador({ params }: { params: Promise<{ nome: string }> }) {
@@ -65,7 +65,7 @@ export default function CutsceneJogador({ params }: { params: Promise<{ nome: st
   }, [currentLineIndex, lines, router]);
 
   return (
-    <div className={`fixed inset-0 z-[99999] bg-black flex flex-col items-center justify-center p-8 ${pixelFont.className}`}>
+    <div className={`fixed inset-0 z-99999 bg-black flex flex-col items-center justify-center p-8 ${pixelFont.className}`}>
       <div className="w-full max-w-4xl text-center h-40 flex items-center justify-center">
         <p 
           className="text-white text-3xl md:text-5xl lg:text-6xl uppercase tracking-[0.2em] leading-relaxed"

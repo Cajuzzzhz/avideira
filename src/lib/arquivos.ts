@@ -19,14 +19,14 @@ export const VIDEOS_CULT: ArquivoVideo[] = [
     titulo: "Lucas.mp4",
     palavraChave: "LOBO",
     youtubeId: "bqOOHO6Zvuk",
-    unlocked: false,
+    unlocked: true,
   },
   {
     id: "helena",
     titulo: "Helena.mp4",
     palavraChave: "ABOMINAVEL",
     youtubeId: "9prUUCW2574",
-    unlocked: false,
+    unlocked: true,
   },
   
   {

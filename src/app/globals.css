@@ -49,7 +49,7 @@ html, body {
   object-fit: cover;
   pointer-events: none;
   z-index: 100;
-  opacity: 0.400; /* Deixe baixo para não sumir com o texto */
+  opacity: 0.200; /* Deixe baixo para não sumir com o texto */
   mix-blend-mode: multiply; 
 }
 
@@ -82,4 +82,15 @@ html, body {
 
 .text-chromatic {
   text-shadow: 2px 0 rgba(224, 17, 95, 0.4), -2px 0 rgba(0, 255, 255, 0.2);
+}
+
+/* Efeito de brilho pulsante para o anexo */
+.exaltacao-glow {
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 5px rgba(224, 17, 95, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(224, 17, 95, 0.8); }
+  100% { box-shadow: 0 0 5px rgba(224, 17, 95, 0.5); }
 }
